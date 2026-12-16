@@ -8,6 +8,9 @@ updates:
     ignore:
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
+      # The measured versions are the point of this repo: drizzle-kit and drizzle-orm move only with the article.
+      - dependency-name: 'drizzle-kit'
+      - dependency-name: 'drizzle-orm'
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
