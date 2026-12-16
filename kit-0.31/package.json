@@ -1,0 +1,12 @@
+{
+  "name": "kit-0.31",
+  "private": true,
+  "type": "module",
+  "description": "drizzle-kit 0.31.11 and drizzle-orm 0.45.4, pinned",
+  "dependencies": {
+    "drizzle-orm": "0.45.4"
+  },
+  "devDependencies": {
+    "drizzle-kit": "0.31.11"
+  }
+}

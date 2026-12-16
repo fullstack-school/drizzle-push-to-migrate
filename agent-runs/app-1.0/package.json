@@ -1,0 +1,11 @@
+{
+  "name": "notes-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.ts",
+    "db:push": "drizzle-kit push"
+  },
+  "dependencies": { "@electric-sql/pglite": "^0.6.3", "drizzle-orm": "1.0.0-rc.6" },
+  "devDependencies": { "drizzle-kit": "1.0.0-rc.6" }
+}

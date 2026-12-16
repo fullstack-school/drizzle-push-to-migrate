@@ -1,0 +1,23 @@
+{
+  "name": "drizzle-push-to-migrate",
+  "title": "Drizzle Kit push vs migrate: what push does to a renamed column",
+  "article": "https://fullstack.school/drizzle-kit-push-vs-migrate/",
+  "measured": {
+    "on": "16 Dec 2026, AMD EPYC 7B13 (8 cores), Linux 6.12, Node 24.23.0, drizzle-kit 0.31.11 and 1.0.0-rc.6, PGlite 0.6.3",
+    "items": [
+      {
+        "value": "0 of 1,000",
+        "label": "rows left after drizzle-kit 0.31.11 push --force took the rename menu's default answer"
+      },
+      {
+        "value": "exit 0",
+        "label": "from 0.31.11 push with no terminal, as in CI: it printed an error and changed nothing"
+      },
+      {
+        "value": "6 of 6",
+        "label": "Claude Code runs that renamed the column with hand-run SQL and wrote no migration"
+      }
+    ]
+  },
+  "tryInXano": false
+}
