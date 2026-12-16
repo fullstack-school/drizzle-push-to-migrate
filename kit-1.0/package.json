@@ -4,7 +4,7 @@
   "type": "module",
   "description": "drizzle-kit 1.0.0-rc.6 and drizzle-orm 1.0.0-rc.6, pinned",
   "dependencies": {
-    "drizzle-orm": "1.0.0-rc.6"
+    "drizzle-orm": "^1.0.0-rc.6"
   },
   "devDependencies": {
     "drizzle-kit": "1.0.0-rc.6"
