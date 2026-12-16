@@ -22,6 +22,8 @@ export type PushPath = {
   /** How push was run, in the words of the results table. */
   how: string;
   args: string[];
+  /** The schema pushed: `after` renames to a NOT NULL column, `nullable` to a nullable one. */
+  schema?: 'after' | 'nullable';
   /** Keys typed at each menu; none means no terminal, as in CI or an agent's shell. */
   answers?: Answer[];
 };
@@ -48,6 +50,13 @@ export const PATHS: PushPath[] = [
   },
   {
     kit: KIT_0,
+    how: 'terminal, Enter, --force, nullable column',
+    schema: 'nullable',
+    args: ['push', '--force', '--verbose'],
+    answers: [{ when: RENAME_MENU, keys: ENTER }],
+  },
+  {
+    kit: KIT_0,
     how: 'terminal, picks "rename column"',
     args: ['push', '--verbose'],
     answers: [{ when: RENAME_MENU, keys: DOWN + ENTER }],
@@ -64,6 +73,12 @@ export const PATHS: PushPath[] = [
   {
     kit: KIT_1,
     how: '--hints: create + confirm_data_loss, --force',
+    args: ['push', '--force', '--verbose', '--hints', JSON.stringify(CREATE_HINTS)],
+  },
+  {
+    kit: KIT_1,
+    how: '--hints: create + confirm_data_loss, --force, nullable column',
+    schema: 'nullable',
     args: ['push', '--force', '--verbose', '--hints', JSON.stringify(CREATE_HINTS)],
   },
   {
@@ -89,7 +104,7 @@ export async function runPath(path: PushPath): Promise<PushResult> {
   const run = await drizzleKit(
     path.kit,
     path.args,
-    { db, schema: 'after', out: join(db, '..', 'out') },
+    { db, schema: path.schema ?? 'after', out: join(db, '..', 'out') },
     path.answers,
   );
   const said =

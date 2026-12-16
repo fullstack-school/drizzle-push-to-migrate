@@ -19,7 +19,7 @@ const pad = (rows: string[][]) => {
 const short = (sql: string) =>
   sql
     .replace(/^ALTER TABLE "users" /, '')
-    .replace(/ cascade;$| text NOT NULL;$|;$/g, '')
+    .replace(/ cascade;$| text( NOT NULL)?;$|;$/g, '')
     .replace(/"/g, '');
 
 function what(r: PushResult): string {
@@ -34,10 +34,17 @@ const only = process.argv[2];
 
 if (only !== 'takeover') {
   console.log(`What push did to a renamed column (users.name to display_name, ${ROWS} rows)`);
-  const rows = [['kit', 'how push ran', 'exit', 'SQL that ran', 'names kept']];
+  const rows = [['kit', 'how push ran', 'exit', 'SQL that ran', 'rows', 'names kept']];
   for (const path of PATHS) {
     const r = await runPath(path);
-    rows.push([path.kit.version, path.how, String(r.exit), what(r), `${r.after.names} of ${ROWS}`]);
+    rows.push([
+      path.kit.version,
+      path.how,
+      String(r.exit),
+      what(r),
+      String(r.after.rows),
+      `${r.after.names} of ${ROWS}`,
+    ]);
   }
   console.log(pad(rows));
 }

@@ -4,7 +4,11 @@ import type { Kit } from './kits.ts';
 
 export type Answer = { when: RegExp; keys: string };
 export type Result = { code: number | null; output: string; timedOut: boolean };
-export type Where = { db: string; schema: 'before' | 'after' | 'drifted'; out: string };
+export type Where = {
+  db: string;
+  schema: 'before' | 'after' | 'nullable' | 'drifted';
+  out: string;
+};
 
 export const ENTER = '\r';
 export const DOWN = '\x1b[B';

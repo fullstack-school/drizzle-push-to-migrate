@@ -1,17 +1,19 @@
 $ npm run measure
 What push did to a renamed column (users.name to display_name, 1000 rows)
-kit         how push ran                                  exit  SQL that ran                                                     names kept
-0.31.11     no terminal (CI, an agent)                    0     nothing ran                                                      1000 of 1000
-0.31.11     no terminal, --force                          0     nothing ran                                                      1000 of 1000
-0.31.11     terminal, Enter at both menus                 0     nothing ran (aborted)                                            1000 of 1000
-0.31.11     terminal, Enter, --force                      0     truncate table users, ADD COLUMN display_name, DROP COLUMN name  0 of 1000
-0.31.11     terminal, picks "rename column"               0     RENAME COLUMN name TO display_name                               1000 of 1000
-1.0.0-rc.6  no terminal (CI, an agent)                    2     nothing ran                                                      1000 of 1000
-1.0.0-rc.6  no terminal, --force                          2     nothing ran                                                      1000 of 1000
-1.0.0-rc.6  no terminal, --output json                    2     nothing ran                                                      1000 of 1000
-1.0.0-rc.6  terminal, Enter, --force                      1     ADD COLUMN display_name: failed                                  1000 of 1000
-1.0.0-rc.6  --hints: create + confirm_data_loss, --force  1     ADD COLUMN display_name: failed                                  1000 of 1000
-1.0.0-rc.6  --hints: rename                               0     RENAME COLUMN name TO display_name                               1000 of 1000
+kit         how push ran                                                   exit  SQL that ran                                                     rows  names kept
+0.31.11     no terminal (CI, an agent)                                     0     nothing ran                                                      1000  1000 of 1000
+0.31.11     no terminal, --force                                           0     nothing ran                                                      1000  1000 of 1000
+0.31.11     terminal, Enter at both menus                                  0     nothing ran (aborted)                                            1000  1000 of 1000
+0.31.11     terminal, Enter, --force                                       0     truncate table users, ADD COLUMN display_name, DROP COLUMN name  0     0 of 1000
+0.31.11     terminal, Enter, --force, nullable column                      0     ADD COLUMN display_name, DROP COLUMN name                        1000  0 of 1000
+0.31.11     terminal, picks "rename column"                                0     RENAME COLUMN name TO display_name                               1000  1000 of 1000
+1.0.0-rc.6  no terminal (CI, an agent)                                     2     nothing ran                                                      1000  1000 of 1000
+1.0.0-rc.6  no terminal, --force                                           2     nothing ran                                                      1000  1000 of 1000
+1.0.0-rc.6  no terminal, --output json                                     2     nothing ran                                                      1000  1000 of 1000
+1.0.0-rc.6  terminal, Enter, --force                                       1     ADD COLUMN display_name: failed                                  1000  1000 of 1000
+1.0.0-rc.6  --hints: create + confirm_data_loss, --force                   1     ADD COLUMN display_name: failed                                  1000  1000 of 1000
+1.0.0-rc.6  --hints: create + confirm_data_loss, --force, nullable column  0     ADD COLUMN display_name, DROP COLUMN name                        1000  0 of 1000
+1.0.0-rc.6  --hints: rename                                                0     RENAME COLUMN name TO display_name                               1000  1000 of 1000
 
 0.31.11: generate for the rename with no terminal: exit 0, no migration written
 Moving a push-built database onto migrations (drizzle-kit 0.31.11)

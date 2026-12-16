@@ -44,6 +44,16 @@ describe(`drizzle-kit ${KIT_0.version} push, renaming a column with ${ROWS} rows
     assert.equal(r.after.rows, 0);
   });
 
+  it('with --force, the default answer and a nullable column keeps the rows and drops every name', () => {
+    const r = result(KIT_0.version, 'terminal, Enter, --force, nullable column');
+    assert.deepEqual(r.sql, [
+      'ALTER TABLE "users" ADD COLUMN "display_name" text;',
+      'ALTER TABLE "users" DROP COLUMN "name";',
+    ]);
+    assert.equal(r.after.rows, ROWS);
+    assert.equal(r.after.names, 0);
+  });
+
   it('keeps every row when someone picks "rename column"', () => {
     const r = result(KIT_0.version, 'terminal, picks "rename column"');
     assert.deepEqual(r.sql, ['ALTER TABLE "users" RENAME COLUMN "name" TO "display_name";']);
@@ -76,6 +86,20 @@ describe(`drizzle-kit ${KIT_1.version} push, renaming a column with ${ROWS} rows
       assert.deepEqual(r.after.columns, ['id', 'name']);
       assert.equal(r.after.names, ROWS);
     }
+  });
+
+  it('with a create hint, --force and a nullable column, keeps the rows and drops every name', () => {
+    const r = result(
+      KIT_1.version,
+      '--hints: create + confirm_data_loss, --force, nullable column',
+    );
+    assert.equal(r.exit, 0);
+    assert.deepEqual(r.sql, [
+      'ALTER TABLE "users" ADD COLUMN "display_name" text;',
+      'ALTER TABLE "users" DROP COLUMN "name";',
+    ]);
+    assert.equal(r.after.rows, ROWS);
+    assert.equal(r.after.names, 0);
   });
 
   it('renames in place with a rename hint and keeps every row', () => {
