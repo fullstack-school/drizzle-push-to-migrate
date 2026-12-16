@@ -7,6 +7,6 @@
     "drizzle-orm": "0.45.4"
   },
   "devDependencies": {
-    "drizzle-kit": "0.31.11"
+    "drizzle-kit": "1.0.0-rc.6"
   }
 }
